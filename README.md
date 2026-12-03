@@ -66,3 +66,7 @@ The raw runs are not included in this repository.
 | Fault timing check | `fault_timing.py` |
 
 All scripts are in `scripts/` unless a path is given.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
