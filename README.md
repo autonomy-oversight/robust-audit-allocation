@@ -24,7 +24,7 @@ pip install -r requirements.txt
 The analyses run on a laptop CPU. Generating new runs (`envs/`) needs a GPU (a Colab T4 is enough) and the worker,
 sampling, semantic-entropy and judge code of the pilot repository
 [`instruction-deviation-monitors`](https://github.com/autonomy-oversight/instruction-deviation-monitors) on
-`PYTHONPATH`. Use the tagged version listed in `notebooks/phase2_validation_colab.ipynb` (cell 3).
+`PYTHONPATH`. Use its tag `v1.0`, the version used for the paper.
 
 ## Generating runs
 
