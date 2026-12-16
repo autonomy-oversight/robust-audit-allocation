@@ -177,4 +177,16 @@ None of these outcomes is grounds for dropping an analysis from the paper.
 
 ## 9. Amendments
 
-None yet.
+**Amendment 1 (2026-12-16, before any new run).** Section 6.3 described the open workers' sampling as "no top-p or
+top-k, as in the existing runs". That does not match the existing runs, which used: Qwen models with the model's own
+default cutoffs (its `generation_config`), Llama with top-p 1.0 and top-k 0 (`--top-p 1.0 --top-k 0`). New open-worker
+runs use exactly these settings: Qwen2.5-14B-Instruct with its own defaults, like Qwen2.5-7B. The greedy answer is
+limited to 20 new tokens, as in the existing runs. Haiku 5.5 is sampled with the API's default top-p and top-k.
+
+**Amendment 2 (2026-12-17, before any WP2, WP3 or WP6 result was computed).** With 100 or 50 draws, percentile
+p-values cannot fall below about 0.02 or 0.04, so a Holm correction over 6 or 12 comparisons could never be met.
+The primary tests therefore use the draws' standard deviation with a normal approximation: z = estimate / SD over
+draws, two-sided p-value, Holm across the family as planned. Percentile intervals stay as the reported intervals.
+To make the WP2 and WP3 contrasts paired, each draw resamples tasks once and then rebalances the mix for every share
+from that same set of tasks, each share with its own random stream. Rebalancing is done within each fold, so every
+calibration and evaluation fold carries the target mix.
