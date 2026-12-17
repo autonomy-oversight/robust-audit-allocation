@@ -1,0 +1,70 @@
+EXPLORATORY (outside the frozen plan): labeled decisions per type the per-type radius would need.
+z_inf: best worst-type recall with exact type distributions (in-sample LP, kappa = 0).
+n_above / n_half: labels per type for the certified bound to exceed random auditing / reach half the gain.
+total_*: the same as decisions labeled uniformly at random. rarest_now: labels of the rarest type today.
+
+Budget 5%
+                                     z_inf  rarest_now  n_above   n_half  total_above  total_half  kappa_now
+env        worker strata                                                                                    
+hotel      qwen   15 strata (paper)  0.106          60    750.0  10000.0      16880.0    225000.0      0.351
+                  3 entropy bins     0.056          60  13335.0  39242.0     300040.0    882940.0      0.232
+                  3 judge bins       0.077          60   3924.0  14330.0      88290.0    322420.0      0.232
+           llama  15 strata (paper)  0.072          51    523.0   6043.0      13840.0    159960.0      0.381
+                  3 entropy bins     0.051          51      NaN      NaN          NaN         NaN      0.252
+                  3 judge bins       0.050          51      NaN      NaN          NaN         NaN      0.252
+restaurant qwen   15 strata (paper)  0.112          41    340.0   4870.0      11200.0    160350.0      0.425
+                  3 entropy bins     0.069          41   1334.0   4870.0      43920.0    160350.0      0.281
+                  3 judge bins       0.050          41      NaN      NaN          NaN         NaN      0.281
+           llama  15 strata (paper)  0.080          45    523.0   2738.0      15690.0     82140.0      0.405
+                  3 entropy bins     0.051          45      NaN      NaN          NaN         NaN      0.268
+                  3 judge bins       0.050          45      NaN      NaN          NaN         NaN      0.268
+errands    qwen   15 strata (paper)  0.109          39    255.0   2943.0      17650.0    203750.0      0.435
+                  3 entropy bins     0.081          39    316.0   3398.0      21880.0    235250.0      0.288
+                  3 judge bins       0.050          39      NaN      NaN          NaN         NaN      0.288
+           llama  15 strata (paper)  0.072          41    931.0  27384.0      61310.0   1803340.0      0.425
+                  3 entropy bins     0.054          41      NaN      NaN          NaN         NaN      0.281
+                  3 judge bins       0.050          41      NaN      NaN          NaN         NaN      0.281
+
+Budget 10%
+                                     z_inf  rarest_now  n_above   n_half  total_above  total_half  kappa_now
+env        worker strata                                                                                    
+hotel      qwen   15 strata (paper)  0.178          60    698.0   4870.0      15700.0    109580.0      0.351
+                  3 entropy bins     0.112          60  10746.0  39242.0     241780.0    882940.0      0.232
+                  3 judge bins       0.129          60   3924.0  14330.0      88290.0    322420.0      0.232
+           llama  15 strata (paper)  0.144          51    487.0   5623.0      12890.0    148840.0      0.381
+                  3 entropy bins     0.102          51      NaN      NaN          NaN         NaN      0.252
+                  3 judge bins       0.100          51      NaN      NaN          NaN         NaN      0.252
+restaurant qwen   15 strata (paper)  0.199          41    316.0   3162.0      10400.0    104110.0      0.425
+                  3 entropy bins     0.138          41   1241.0   4870.0      40860.0    160350.0      0.281
+                  3 judge bins       0.100          41      NaN      NaN          NaN         NaN      0.281
+           llama  15 strata (paper)  0.157          45    487.0   2548.0      14610.0     76440.0      0.405
+                  3 entropy bins     0.102          45      NaN      NaN          NaN         NaN      0.268
+                  3 judge bins       0.100          45      NaN      NaN          NaN         NaN      0.268
+errands    qwen   15 strata (paper)  0.202          39    237.0   1911.0      16410.0    132300.0      0.435
+                  3 entropy bins     0.158          39    294.0   2548.0      20350.0    176400.0      0.288
+                  3 judge bins       0.100          39      NaN      NaN          NaN         NaN      0.288
+           llama  15 strata (paper)  0.138          41    866.0  16548.0      57030.0   1089750.0      0.425
+                  3 entropy bins     0.109          41   1911.0   6043.0     125850.0    397950.0      0.281
+                  3 judge bins       0.100          41      NaN      NaN          NaN         NaN      0.281
+
+Budget 20%
+                                     z_inf  rarest_now  n_above   n_half  total_above  total_half  kappa_now
+env        worker strata                                                                                    
+hotel      qwen   15 strata (paper)  0.302          60    698.0   2943.0      15700.0     66220.0      0.351
+                  3 entropy bins     0.220          60   9306.0  33982.0     209380.0    764600.0      0.232
+                  3 judge bins       0.226          60   3924.0  14330.0      88290.0    322420.0      0.232
+           llama  15 strata (paper)  0.280          51    487.0   4532.0      12890.0    119960.0      0.381
+                  3 entropy bins     0.204          51      NaN      NaN          NaN         NaN      0.252
+                  3 judge bins       0.200          51      NaN      NaN          NaN         NaN      0.252
+restaurant qwen   15 strata (paper)  0.329          41    316.0   1778.0      10400.0     58540.0      0.425
+                  3 entropy bins     0.249          41   1241.0   4870.0      40860.0    160350.0      0.281
+                  3 judge bins       0.200          41      NaN      NaN          NaN         NaN      0.281
+           llama  15 strata (paper)  0.309          45    453.0   2371.0      13590.0     71130.0      0.405
+                  3 entropy bins     0.204          45      NaN      NaN          NaN         NaN      0.268
+                  3 judge bins       0.200          45      NaN      NaN          NaN         NaN      0.268
+errands    qwen   15 strata (paper)  0.365          39    237.0   1155.0      16410.0     79960.0      0.435
+                  3 entropy bins     0.292          39    294.0   1241.0      20350.0     85920.0      0.288
+                  3 judge bins       0.200          39      NaN      NaN          NaN         NaN      0.288
+           llama  15 strata (paper)  0.260          41    806.0   8058.0      53080.0    530650.0      0.425
+                  3 entropy bins     0.218          41   1655.0   6043.0     108990.0    397950.0      0.281
+                  3 judge bins       0.200          41      NaN      NaN          NaN         NaN      0.281
