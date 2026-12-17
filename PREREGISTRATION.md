@@ -192,3 +192,17 @@ from that same set of tasks, each share with its own random stream. Rebalancing 
 calibration and evaluation fold carries the target mix.
 This amendment was written before the WP2 run started and pushed to the public repository after that run had
 finished; it is committed on its own, before any WP2 or WP3 result file, so the commit history shows that order.
+
+**Amendment 3 (2026-12-17, before any WP6 result was computed).** Details of WP6 that Section 6.4 leaves open:
+- *Cells and draws:* each (environment, worker) is analysed separately, as in WP2 and WP3. A draw is a label subsample:
+  in each of the 5 outer folds, the given fraction of training decisions is drawn uniformly without replacement, 20
+  times; no task bootstrap is added (the label draw is the resampling meant in Section 7 for WP6). Draw j of every fold
+  forms one cross-validated estimate, so worst-type recall comparisons use 20 paired draws per cell and label level.
+- *Radius:* n_t is the number of drawn decisions of type t. Since total variation never exceeds 1, κ_t is capped at 1;
+  a type with no drawn label gets κ_t = 1 (any estimated distribution is then valid).
+- *Coverage* is assessed per (fold, draw), 100 events per cell and label level: realized worst-type recall on that
+  held-out fold, over the types present in it, against the LP's optimal z (as stated in Section 6.4). Ties count as
+  covered (tolerance 1e-9). A secondary version uses min(1, c) · z, where c is the factor that rescales the allocation
+  to the budget on the held-out fold; this is the bound the theory gives after rescaling.
+- *Comparison:* worst-type recall of the κ_t rule minus that of the robust LP with κ by cross-validation, 10% budget,
+  per cell and label level, z over the 20 draws with Holm across the 30 cells × levels; percentile intervals reported.
