@@ -190,3 +190,5 @@ draws, two-sided p-value, Holm across the family as planned. Percentile interval
 To make the WP2 and WP3 contrasts paired, each draw resamples tasks once and then rebalances the mix for every share
 from that same set of tasks, each share with its own random stream. Rebalancing is done within each fold, so every
 calibration and evaluation fold carries the target mix.
+This amendment was written before the WP2 run started and pushed to the public repository after that run had
+finished; it is committed on its own, before any WP2 or WP3 result file, so the commit history shows that order.
