@@ -206,3 +206,7 @@ finished; it is committed on its own, before any WP2 or WP3 result file, so the 
   to the budget on the held-out fold; this is the bound the theory gives after rescaling.
 - *Comparison:* worst-type recall of the κ_t rule minus that of the robust LP with κ by cross-validation, 10% budget,
   per cell and label level, z over the 20 draws with Holm across the 30 cells × levels; percentile intervals reported.
+- At 100% labels the draws do not vary, so that comparison uses the task-clustered paired bootstrap that Section 7
+  prescribes for fixed data.
+Like Amendment 2, this amendment was written before the WP6 run and pushed after it, in its own commit ahead of the
+WP6 result files. The 100%-label bootstrap was added after the run, when the over-draw test proved undefined there.
