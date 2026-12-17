@@ -40,7 +40,9 @@ def lp_fit(tr, frac, rho):
 
 
 def job(a):
-    env, path, worker, draws, seed = a
+    env, path, worker, draws, seed, outdir = a
+    part = f"{outdir}/parts/{env}_{worker}"
+    os.makedirs(part, exist_ok=True)
     df = mr.load(path, worker)
     props = mr.observed_props(df)
     cidx = mr.cluster_index(df)
@@ -49,6 +51,11 @@ def job(a):
     out = []
     t0 = time.time()
     for b in range(draws):
+        ckpt = f"{part}/draw{b:03d}.csv"
+        if os.path.exists(ckpt):   # each draw has its own seeded streams, so resuming gives the same results
+            out.extend(pd.read_csv(ckpt).to_dict("records"))
+            continue
+        n0 = len(out)
         bt = mr.boot(cidx, np.random.default_rng([seed, ENV_ID[env], WORKER_ID[worker], b]))
         reb = {}
         for s in shares:   # every share rebalanced from the same resampled tasks (paired), own random stream
@@ -90,6 +97,8 @@ def job(a):
             out.append(dict(env=env, worker=worker, draw=b, cal=c, dep=d, budget=bud, policy=pol,
                             worst=np.nanmin(D), overall=p[t >= 0].mean(), raw_rate=raw,
                             **{f"recall_{TYPES[i]}": D[i] for i in range(T)}))
+        pd.DataFrame(out[n0:]).to_csv(ckpt + ".tmp", index=False)
+        os.replace(ckpt + ".tmp", ckpt)
         if b in (0, 4) or (b + 1) % 10 == 0:
             print(f"{env} {worker}: draw {b + 1}/{draws} after {time.time() - t0:.0f} s", flush=True)
     return out
@@ -104,7 +113,7 @@ def main():
     ap.add_argument("--seed", type=int, default=20261216)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    tasks = [(env, path, w, args.draws, args.seed) for env, path in (s.split("=", 1) for s in args.tables)
+    tasks = [(env, path, w, args.draws, args.seed, args.out) for env, path in (s.split("=", 1) for s in args.tables)
              for w in ["qwen", "llama"]]
     with Pool(args.jobs) as pool:
         res = pool.map(job, tasks, chunksize=1)

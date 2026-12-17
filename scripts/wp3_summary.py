@@ -98,7 +98,7 @@ for i, env in enumerate(ENVS):
         s = c10[(c10.env == env) & (c10.worker == w) & (c10.policy == pol)]
         M = s.pivot(index="cal", columns="dep", values="worst")
         im = ax.imshow(M.values, origin="lower", aspect="auto", cmap="RdBu", norm=norm_)
-        ax.set_xticks(range(len(M.columns))); ax.set_xticklabels([f"{x:.1f}" for x in M.columns])
+        ax.set_xticks(range(len(M.columns))); ax.set_xticklabels([f"{x:.1f}" if round(x * 10) % 2 == 0 else "" for x in M.columns])
         ax.set_yticks(range(len(M.index))); ax.set_yticklabels([f"{x:.2f}" for x in M.index])
         for a, c in enumerate(M.index):
             for b_, dd in enumerate(M.columns):
