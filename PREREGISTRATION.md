@@ -210,3 +210,37 @@ finished; it is committed on its own, before any WP2 or WP3 result file, so the 
   prescribes for fixed data.
 Like Amendment 2, this amendment was written before the WP6 run and pushed after it, in its own commit ahead of the
 WP6 result files. The 100%-label bootstrap was added after the run, when the over-draw test proved undefined there.
+
+**Amendment 4 (2026-12-17, exploratory, before any TRAIL score was computed).** An external-validity check on real
+agent traces, outside RQ4 to RQ7 and labeled exploratory in the paper. Only label counts and trace structure were
+inspected before this amendment; no monitor score existed.
+- *Data:* TRAIL (148 human-annotated traces of single- and multi-agent systems on GAIA and SWE-bench), from its public
+  repository (github.com/patronus-ai/trail-benchmark, commit 0ffbed9db859b4a66250dc783fa4dccf86869595, MIT license).
+- *Unit and labels:* every model-call span (`LiteLLMModel.__call__`, 1,973 distinct spans); task cluster = trace. A span carries
+  the categories of the annotated errors located on it (several are possible); a span without an annotated error counts
+  as compliant. Errors located on tool spans (74 spans) are left out. Category spellings are merged by a fixed map
+  (case, plural and typo variants; listed in `scripts/trail_common.py`). Analyzed categories: those with at least 30
+  erroneous model-call spans after merging.
+- *Monitor:* one judge, Claude Haiku 5.5 (`claude-haiku-5-5`) through the Message Batches API, temperature 0,
+  `max_tokens` 400, model version recorded. Its input: the first message (first 4,000 characters), the most recent
+  part of the remaining input messages (last 14,000 characters, with roles), and the step's output (first 4,000
+  characters). It writes at most five short checks, then `Score: N` with N in 0 to 100, its probability that the step
+  contains an error. An unparsed score is retried once; a second failure leaves the span out and is reported.
+- *Outcomes (descriptive, no Holm family):* per category, the judge's AUROC against compliant spans; recall of
+  judge-ranked top-B auditing at B = 5%, 10% and 20% against B, with task-clustered bootstrap intervals (2,000
+  resamples). A category counts as starved when its recall is below B, and as clearly starved when its whole
+  Bonferroni-adjusted interval (level 1 - 0.05/m for m analyzed categories) is. Because the minimum over m noisy
+  per-category recalls falls below B even for a random ranking, the worst-category recall of judge top-B is compared
+  with its distribution under random rankings of the same size (2,000 random audit sets): p = share of random sets
+  whose worst-category recall is at most the judge's. A mock run with random scores, made before any real score,
+  showed this floor (worst-category recall 0.028 at a 10% budget) and is the reason for both rules. Under 5-fold cross-validation over traces: per-category and worst-category recall of judge top-B, uniform
+  auditing, and the robust LP (rho = 1, 5 judge-score strata at the paper's judge quantiles 0.5, 0.8, 0.9 and 0.95,
+  kappa by nested 3-fold cross-validation), with overall recall.
+- *Limits stated with the results:* one monitor only (traces cannot be resampled, so no semantic entropy), unannotated
+  spans may hold missed errors, and long inputs are truncated.
+
+**Note on the WP4 analysis code (2026-12-20).** The WP4 audit, table and analysis scripts (`scripts/wp4_audit.py`,
+`scripts/wp4_build_tables.py`, `scripts/wp4_analysis.py`, `scripts/run_wp4.sh`) were written and validated on the
+existing Qwen-judge tables on 2026-12-17, while the Llama judge was running and before any of its scores was examined
+(apart from three decisions the benchmark cell printed as a format check). They were committed on 2026-12-20, after the
+Llama-judge run had finished and before the WP4 analysis was run.
