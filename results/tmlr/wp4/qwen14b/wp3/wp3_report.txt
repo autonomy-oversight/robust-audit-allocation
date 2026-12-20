@@ -1,0 +1,25 @@
+WP3: calibration-to-deployment shift (RQ5). Frozen plan Section 6.2 with Amendment 2.
+
+Primary: mean worst-type regret against the oracle over the 42 pairs with c != d, 10% budget.
+Advantage = other policy's regret minus robust LP's (positive: robust closer to the oracle).
+
+env         worker comparison             regret R regret O    adv.      95% interval      z  p Holm overall cost
+restaurant  qwen14b robust vs nominal LP      0.001    0.002  +0.001 [-0.090, +0.088]   0.02  1.0000       +0.047
+restaurant  qwen14b robust vs standard        0.001   -0.017  -0.017 [-0.139, +0.088]  -0.29  1.0000       +0.047
+
+Mean regret against the oracle by policy (10% budget, c != d)
+                    nominal LP  robust LP  standard  tuned mixture  uniform
+env        worker                                                          
+restaurant qwen14b       0.002      0.001    -0.017         -0.027   -0.062
+
+Realized audit rate before rescaling, as a multiple of the budget (all cells, all budgets)
+            mean   min   25%   75%   max
+policy                                  
+nominal LP  0.84  0.26  0.75  0.95  1.58
+oracle LP   0.95  0.55  0.90  1.00  1.31
+robust LP   0.95  0.55  0.91  1.00  1.33
+
+Budget violation |rate - B| / B of the robust LP before rescaling, by environment (mean, 95th percentile)
+             mean  <lambda_0>
+env                          
+restaurant  0.069       0.192

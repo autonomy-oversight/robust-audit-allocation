@@ -1,0 +1,18 @@
+WP2: controlled violation mix (RQ4). Frozen plan Section 6.1 with Amendment 2.
+
+Primary contrast: standard policy, worst-type recall at injected share 0.8 minus 0.2, 10% budget
+env         worker   @0.2   @0.8   delta      95% interval      z       p  p Holm
+restaurant  qwen14b  0.038  0.058  +0.020 [-0.072, +0.140]   0.40  0.6896  0.6896
+
+Same contrast for the robust LP (reported beside, not in the family)
+restaurant  qwen14b  0.044  0.046  +0.002 [-0.061, +0.074]
+
+Share at which the standard policy's mean worst-type recall first falls below the budget (10%)
+  restaurant  qwen14b 0.1   (mean by share: 0.032 0.038 0.042 0.054 0.055 0.055 0.056 0.058 0.040)
+
+Violations drawn with replacement, share of all violations per cell (mean over draws)
+share                0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9
+env        worker                                                       
+restaurant qwen14b  0.76  0.65  0.54  0.44  0.34  0.25  0.16  0.07  0.04
+
+Missing types (a target count with no violation of that type to draw from): 900 of 900 cells

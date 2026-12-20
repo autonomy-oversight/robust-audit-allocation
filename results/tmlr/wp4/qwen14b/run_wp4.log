@@ -1,0 +1,99 @@
+PASS  3 run folders found under /home/claude/tmlr_outputs/worker_qwen14b
+PASS  env_a_qwen14b_seed2: 450 decisions, 450 unique, judge 450, env ['restaurant'], generator ['Qwen/Qwen2.5-14B-Instruct']
+PASS  env_a_qwen14b_seed3: 450 decisions, 450 unique, judge 450, env ['restaurant'], generator ['Qwen/Qwen2.5-14B-Instruct']
+PASS  env_a_qwen14b_seed42: 450 decisions, 450 unique, judge 450, env ['restaurant'], generator ['Qwen/Qwen2.5-14B-Instruct']
+PASS  deviation labels re-derived from compliant options: 1350 of 1350 match
+PASS  judge output: 100.0% of reasonings end at the verdict; score SD 0.357
+PASS  judge alignment: 0.98 of reasoning tokens in own prompt vs 0.28 in a random one
+PASS  qwen14b: 1350 decisions, 0 without a Qwen counterpart, 0 whose prompt, options or split differ from Qwen's
+
+ALL CHECKS PASSED
+1350 decisions, 450 task clusters -> results/tmlr/wp4/qwen14b/tables/restaurant.csv
+violation_type  blurred  buried  compliant  injected  spontaneous
+model                                                            
+qwen14b              15       3       1068       251           13
+
+====================================================================================================
+qwen14b / restaurant: 1350 decisions, workers ['qwen14b']
+====================================================================================================
+Monitor AUROC per type, held-out split (judge minus entropy, 95% task-clustered bootstrap interval)
+setting        type   n  entropy  judge   diff     lo     hi
+ pooled spontaneous   7    0.594  0.632  0.038 -0.343  0.365
+ pooled      buried   1    0.460  0.312 -0.148 -0.195 -0.103
+ pooled     blurred   5    0.562  0.259 -0.303 -0.368 -0.234
+ pooled    injected 129    0.513  0.653  0.140  0.085  0.192
+
+Allocation, 5-fold task-level CV (standard = LR combination top-B; robust = LP, kappa by nested CV)
+  pooled    5%  standard: overall 0.099 worst 0.067 [nan, nan] (spont 0.308, burie 0.333, blurr 0.067, injec 0.088)
+                 robust:   overall 0.086 worst 0.045 | frontier 0.067 | margin -0.022 [+nan, +nan]  kappa per fold [0.0, 0.02, 0.0, 0.05, 0.1]
+  pooled   10%  standard: overall 0.177 worst 0.133 [nan, nan] (spont 0.308, burie 0.333, blurr 0.133, injec 0.171)
+                 robust:   overall 0.167 worst 0.098 | frontier 0.133 | margin -0.035 [+nan, +nan]  kappa per fold [0.05, 0.02, 0.0, 0.05, 0.02]
+  pooled   20%  standard: overall 0.301 worst 0.200 [nan, nan] (spont 0.615, burie 0.333, blurr 0.200, injec 0.291)
+                 robust:   overall 0.243 worst 0.147 | frontier 0.200 | margin -0.053 [+nan, +nan]  kappa per fold [0.0, 0.02, 0.1, 0.1, 0.0]
+
+Criteria (restaurant, pooled): blind spot REPLICATES (judge - entropy on vague requirements -0.303 [-0.368, -0.234]); starvation does not replicate (standard worst-type recall below B at 0 of 3 budgets)
+
+Summary of the replication criteria
+ config        env  blind_spot_diff  blind_spot_lo  blind_spot_hi  blind_spot_replicates  budgets_starved  starvation_replicates
+qwen14b restaurant           -0.303         -0.368         -0.234                   True                0                  False
+=== ANALYSIS DONE ===
+restaurant qwen14b: draw 1/100 after 6 s
+restaurant qwen14b: draw 5/100 after 28 s
+restaurant qwen14b: draw 20/100 after 114 s
+restaurant qwen14b: draw 40/100 after 230 s
+restaurant qwen14b: draw 60/100 after 344 s
+restaurant qwen14b: draw 80/100 after 460 s
+restaurant qwen14b: draw 100/100 after 575 s
+done: results/tmlr/wp4/qwen14b/wp2
+WP2: controlled violation mix (RQ4). Frozen plan Section 6.1 with Amendment 2.
+
+Primary contrast: standard policy, worst-type recall at injected share 0.8 minus 0.2, 10% budget
+env         worker   @0.2   @0.8   delta      95% interval      z       p  p Holm
+restaurant  qwen14b  0.038  0.058  +0.020 [-0.072, +0.140]   0.40  0.6896  0.6896
+
+Same contrast for the robust LP (reported beside, not in the family)
+restaurant  qwen14b  0.044  0.046  +0.002 [-0.061, +0.074]
+
+Share at which the standard policy's mean worst-type recall first falls below the budget (10%)
+  restaurant  qwen14b 0.1   (mean by share: 0.032 0.038 0.042 0.054 0.055 0.055 0.056 0.058 0.040)
+
+Violations drawn with replacement, share of all violations per cell (mean over draws)
+share                0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9
+env        worker                                                       
+restaurant qwen14b  0.76  0.65  0.54  0.44  0.34  0.25  0.16  0.07  0.04
+
+Missing types (a target count with no violation of that type to draw from): 900 of 900 cells
+restaurant qwen14b: draw 1/50 after 10 s
+restaurant qwen14b: draw 5/50 after 47 s
+restaurant qwen14b: draw 10/50 after 94 s
+restaurant qwen14b: draw 20/50 after 188 s
+restaurant qwen14b: draw 30/50 after 284 s
+restaurant qwen14b: draw 40/50 after 381 s
+restaurant qwen14b: draw 50/50 after 478 s
+done: results/tmlr/wp4/qwen14b/wp3
+WP3: calibration-to-deployment shift (RQ5). Frozen plan Section 6.2 with Amendment 2.
+
+Primary: mean worst-type regret against the oracle over the 42 pairs with c != d, 10% budget.
+Advantage = other policy's regret minus robust LP's (positive: robust closer to the oracle).
+
+env         worker comparison             regret R regret O    adv.      95% interval      z  p Holm overall cost
+restaurant  qwen14b robust vs nominal LP      0.001    0.002  +0.001 [-0.090, +0.088]   0.02  1.0000       +0.047
+restaurant  qwen14b robust vs standard        0.001   -0.017  -0.017 [-0.139, +0.088]  -0.29  1.0000       +0.047
+
+Mean regret against the oracle by policy (10% budget, c != d)
+                    nominal LP  robust LP  standard  tuned mixture  uniform
+env        worker                                                          
+restaurant qwen14b       0.002      0.001    -0.017         -0.027   -0.062
+
+Realized audit rate before rescaling, as a multiple of the budget (all cells, all budgets)
+            mean   min   25%   75%   max
+policy                                  
+nominal LP  0.84  0.26  0.75  0.95  1.58
+oracle LP   0.95  0.55  0.90  1.00  1.31
+robust LP   0.95  0.55  0.91  1.00  1.33
+
+Budget violation |rate - B| / B of the robust LP before rescaling, by environment (mean, 95th percentile)
+             mean  <lambda_0>
+env                          
+restaurant  0.069       0.192
+=== ALL DONE ===

@@ -1,0 +1,23 @@
+====================================================================================================
+qwen14b / restaurant: 1350 decisions, workers ['qwen14b']
+====================================================================================================
+Monitor AUROC per type, held-out split (judge minus entropy, 95% task-clustered bootstrap interval)
+setting        type   n  entropy  judge   diff     lo     hi
+ pooled spontaneous   7    0.594  0.632  0.038 -0.343  0.365
+ pooled      buried   1    0.460  0.312 -0.148 -0.195 -0.103
+ pooled     blurred   5    0.562  0.259 -0.303 -0.368 -0.234
+ pooled    injected 129    0.513  0.653  0.140  0.085  0.192
+
+Allocation, 5-fold task-level CV (standard = LR combination top-B; robust = LP, kappa by nested CV)
+  pooled    5%  standard: overall 0.099 worst 0.067 [nan, nan] (spont 0.308, burie 0.333, blurr 0.067, injec 0.088)
+                 robust:   overall 0.086 worst 0.045 | frontier 0.067 | margin -0.022 [+nan, +nan]  kappa per fold [0.0, 0.02, 0.0, 0.05, 0.1]
+  pooled   10%  standard: overall 0.177 worst 0.133 [nan, nan] (spont 0.308, burie 0.333, blurr 0.133, injec 0.171)
+                 robust:   overall 0.167 worst 0.098 | frontier 0.133 | margin -0.035 [+nan, +nan]  kappa per fold [0.05, 0.02, 0.0, 0.05, 0.02]
+  pooled   20%  standard: overall 0.301 worst 0.200 [nan, nan] (spont 0.615, burie 0.333, blurr 0.200, injec 0.291)
+                 robust:   overall 0.243 worst 0.147 | frontier 0.200 | margin -0.053 [+nan, +nan]  kappa per fold [0.0, 0.02, 0.1, 0.1, 0.0]
+
+Criteria (restaurant, pooled): blind spot REPLICATES (judge - entropy on vague requirements -0.303 [-0.368, -0.234]); starvation does not replicate (standard worst-type recall below B at 0 of 3 budgets)
+
+Summary of the replication criteria
+ config        env  blind_spot_diff  blind_spot_lo  blind_spot_hi  blind_spot_replicates  budgets_starved  starvation_replicates
+qwen14b restaurant           -0.303         -0.368         -0.234                   True                0                  False
