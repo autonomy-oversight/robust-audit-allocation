@@ -1,0 +1,65 @@
+WP5 numerical checks (frozen plan Section 6.4; Proposition numbers as in the theory section)
+
+1. Labeled decisions per type and their task clusters (per worker); radii at delta = 0.05, K = 15
+       env worker        type   n  clusters  max_per_cluster   n_eff  kappa_iid  kappa_cluster
+     hotel   qwen spontaneous  60        60                1  60.000      0.351          0.441
+     hotel   qwen      buried  64        64                1  64.000      0.340          0.427
+     hotel   qwen     blurred  73        73                1  73.000      0.318          0.400
+     hotel   qwen    injected 213       213                1 213.000      0.186          0.234
+     hotel  llama spontaneous  51        51                1  51.000      0.381          0.478
+     hotel  llama      buried  51        51                1  51.000      0.381          0.478
+     hotel  llama     blurred  72        72                1  72.000      0.320          0.403
+     hotel  llama    injected 419       419                1 419.000      0.133          0.167
+restaurant   qwen spontaneous  41        41                1  41.000      0.425          0.534
+restaurant   qwen      buried  45        45                1  45.000      0.405          0.509
+restaurant   qwen     blurred  50        50                1  50.000      0.384          0.483
+restaurant   qwen    injected 140       140                1 140.000      0.230          0.289
+restaurant  llama spontaneous  45        45                1  45.000      0.405          0.509
+restaurant  llama      buried  48        48                1  48.000      0.392          0.493
+restaurant  llama     blurred  53        53                1  53.000      0.373          0.469
+restaurant  llama    injected 422       422                1 422.000      0.132          0.166
+   errands   qwen spontaneous 249       110                7  90.249      0.172          0.360
+   errands   qwen      buried  77        63                3  55.411      0.310          0.459
+   errands   qwen     blurred  39        39                1  39.000      0.435          0.547
+   errands   qwen    injected  94        94                1  94.000      0.280          0.352
+   errands  llama spontaneous 315       133                7 110.373      0.153          0.325
+   errands  llama      buried 102        75                3  65.025      0.269          0.424
+   errands  llama     blurred  41        41                1  41.000      0.425          0.534
+   errands  llama    injected 258       258                1 258.000      0.169          0.213
+
+2. Vertex structure: strata outside {0, 1} (kappa = 0) or outside {0, 1, min, max} (kappa > 0, per-type radius)
+   fits: 90; largest count 4 (bound |T| = 4); fits violating the bound: 0
+                 count      mean  max
+rule                                 
+kappa=0.0         18.0  3.277778  4.0
+kappa=0.02        18.0  2.722222  4.0
+kappa=0.05        18.0  2.500000  3.0
+kappa=0.1         18.0  2.166667  3.0
+per-type radius   18.0  0.000000  0.0
+
+3. Simulated coverage of 'TV <= kappa_t for every type' (target at least 0.95), cluster resampling, 2,000 reps
+       env worker  cluster_share  clusters  coverage_iid  coverage_cluster  mean_max_tv  mean_tv_over_kappa_iid  mean_tv_over_kappa_cluster
+     hotel   qwen          0.100        45         1.000             1.000        0.594                   0.450                       0.414
+     hotel   qwen          0.250       112         1.000             1.000        0.368                   0.409                       0.301
+     hotel   qwen          0.500       225         1.000             1.000        0.255                   0.407                       0.266
+     hotel   qwen          1.000       450         1.000             1.000        0.178                   0.406                       0.229
+     hotel  llama          0.100        45         1.000             1.000        0.640                   0.453                       0.421
+     hotel  llama          0.250       112         1.000             1.000        0.400                   0.394                       0.299
+     hotel  llama          0.500       225         1.000             1.000        0.280                   0.393                       0.258
+     hotel  llama          1.000       450         1.000             1.000        0.194                   0.388                       0.219
+restaurant   qwen          0.100        45         1.000             1.000        0.683                   0.514                       0.488
+restaurant   qwen          0.250       112         1.000             1.000        0.444                   0.428                       0.344
+restaurant   qwen          0.500       225         1.000             1.000        0.303                   0.422                       0.278
+restaurant   qwen          1.000       450         1.000             1.000        0.212                   0.417                       0.236
+restaurant  llama          0.100        45         1.000             1.000        0.640                   0.491                       0.461
+restaurant  llama          0.250       112         1.000             1.000        0.411                   0.411                       0.324
+restaurant  llama          0.500       225         1.000             1.000        0.285                   0.410                       0.269
+restaurant  llama          1.000       450         1.000             1.000        0.196                   0.402                       0.227
+   errands   qwen          0.100        30         0.997             1.000        0.587                   0.525                       0.436
+   errands   qwen          0.250        75         0.994             1.000        0.371                   0.479                       0.309
+   errands   qwen          0.500       150         0.991             1.000        0.259                   0.477                       0.263
+   errands   qwen          1.000       300         0.991             1.000        0.179                   0.471                       0.223
+   errands  llama          0.100        30         1.000             1.000        0.485                   0.466                       0.358
+   errands  llama          0.250        75         0.999             1.000        0.316                   0.440                       0.277
+   errands  llama          0.500       150         0.998             1.000        0.217                   0.435                       0.239
+   errands  llama          1.000       300         0.994             1.000        0.152                   0.436                       0.205

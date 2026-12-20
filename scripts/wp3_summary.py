@@ -22,7 +22,8 @@ from matplotlib.colors import TwoSlopeNorm
 D = sys.argv[1]
 d = pd.read_csv(f"{D}/wp3_draws.csv")
 ENVS = [e for e in ["hotel", "restaurant", "errands"] if e in set(d.env)]
-WORKERS = ["qwen", "llama"]
+WORKERS = [w for w in ["qwen", "llama", "qwen14b", "haiku"] if w in set(d.worker)]
+NAME = {"qwen": "Qwen", "llama": "Llama", "qwen14b": "Qwen-14B", "haiku": "Haiku 5.5"}
 q = lambda x, a: np.nanpercentile(x, a)
 
 
@@ -89,7 +90,7 @@ print(text)
 plt.rcParams.update({"font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "xtick.labelsize": 6,
                      "ytick.labelsize": 6, "savefig.dpi": 300, "savefig.bbox": "tight"})
 c10 = cells.reset_index(); c10 = c10[c10.budget == 0.10]
-fig, axes = plt.subplots(len(ENVS), 4, figsize=(7.0, 1.55 * len(ENVS) + 0.4), sharex=True, sharey=True)
+fig, axes = plt.subplots(len(ENVS), 2 * len(WORKERS), figsize=(1.75 * 2 * len(WORKERS), 1.55 * len(ENVS) + 0.4), sharex=True, sharey=True, squeeze=False)
 axes = np.atleast_2d(axes)
 norm_ = TwoSlopeNorm(vmin=0.0, vcenter=0.10, vmax=max(0.2, c10[c10.policy.isin(["standard", "robust LP"])].worst.max()))
 for i, env in enumerate(ENVS):
@@ -104,7 +105,7 @@ for i, env in enumerate(ENVS):
             for b_, dd in enumerate(M.columns):
                 if abs(c - dd) < 1e-9:
                     ax.add_patch(plt.Rectangle((b_ - 0.5, a - 0.5), 1, 1, fill=False, ec="0.2", lw=0.6))
-        if i == 0: ax.set_title(f"{'Qwen' if w == 'qwen' else 'Llama'}, {pol}")
+        if i == 0: ax.set_title(f"{NAME[w]}, {pol}")
         if j == 0: ax.set_ylabel(f"{env}\ncalibration share")
         if i == len(ENVS) - 1: ax.set_xlabel("deployment share")
 cb = fig.colorbar(im, ax=axes, shrink=0.8, pad=0.02)

@@ -32,6 +32,22 @@
 | 6 | Decisions table from any set of runs (pilot or A/B) | `scripts/build_decisions_table.py` | new | `decisions_table.csv` (reproduces the pilot table exactly). For multi-step runs, `--unaffected` sets the evaluation population: `spontaneous` (default; deployment population, primary: every step kept, an error at a step the fault did not touch counts as spontaneous), `fault_steps` (fault-specific: untouched steps of faulted episodes left out regardless of outcome), `drop` (outcome-dependent sensitivity: only erroneous untouched steps left out; `--affected-only` is kept as an alias). The old behavior, which labeled untouched-step deviations with the condition's type, mislabeled 144 environment B steps |
 | 6 | Colab notebook: smoke test, all A and B runs, then the analyses | `notebooks/phase2_validation_colab.ipynb` | new | run folders and `analysis_env_a/`, `analysis_env_b/` on Drive |
 | 1–5 | Run every analysis on the pilot data in order | `run_all.sh` | new | one subfolder per step under `results/` |
+| TMLR | Haiku 5.5 worker through the Anthropic API (batch or direct), reusing the frozen worker code unchanged with a cached backend; resumable | `envs/run_api_worker.py` | new | `rows.jsonl`, `api_cache.jsonl`, `api_log.jsonl`, `api_meta.json` per run |
+| TMLR | Shared mix-resampling code for WP2/WP3 (task-cluster bootstrap, rebalancing to a target injected share, policies) | `scripts/mix_resampling.py` | new | module |
+| TMLR | WP2, controlled violation mix (RQ4), and its summary | `scripts/wp2_controlled_mix.py`, `scripts/wp2_summary.py` | new | `wp2_draws.csv`, `wp2_report.txt`, `wp2_curves.png` |
+| TMLR | WP3, calibration-to-deployment shift (RQ5), checkpointed per draw, and its summary | `scripts/wp3_deployment_shift.py`, `scripts/wp3_summary.py` | new | `wp3_draws.csv`, `wp3_report.txt`, `wp3_heatmaps.png` |
+| TMLR | WP6, calibration from few labels with the per-type radius (RQ7), and its summary | `scripts/wp6_limited_labels.py`, `scripts/wp6_summary.py` | new | `wp6_rows.csv`, `wp6_report.txt`, `wp6_curves.png` |
+| TMLR | Exploratory (outside the frozen plan): labels per type the per-type radius would need | `scripts/exploratory_labels_needed.py` | new | `labels_needed_report.txt`, `labels_needed.png` |
+| TMLR | WP5 theory checks: cluster structure per type, vertex structure of fitted LPs, simulated coverage of the per-type radii | `scripts/wp5_checks.py` | new | `wp5_checks_report.txt`, `cluster_structure.csv`, `vertex_structure.csv`, `coverage.csv` |
+| TMLR | WP4 audits for any environment and worker (inventory, labels, fault placement, judge output and alignment, pairing with Qwen) | `scripts/wp4_audit.py` | new | printed PASS / CHECK report |
+| TMLR | WP4 tables: Llama judge swapped into the existing tables (with consistency checks), or new-worker tables | `scripts/wp4_build_tables.py` | new | one table per environment |
+| TMLR | WP4 analysis: monitor AUROC per type, per-type recall, frontier margin, replication criteria; reproduces the workshop numbers on the existing tables | `scripts/wp4_analysis.py` | new | `auroc.csv`, `policies.csv`, `criteria.csv`, `report.txt` |
+| TMLR | WP4, every command in order, fixed before the runs finished | `scripts/run_wp4.sh` | new | `results/tmlr/wp4/` |
+| TMLR | Exploratory TRAIL check (Amendment 4): units, category merge and judge prompt | `scripts/trail_common.py` | new | module |
+| TMLR | TRAIL scoring with the Claude Haiku 5.5 judge (batch, direct or mock; resumable) | `scripts/trail_score.py` | new | `trail_scores.jsonl`, `api_meta.json`, `api_log.jsonl` |
+| TMLR | TRAIL analysis: per-category AUROC, top-B recall against B with a random-ranking floor, cross-validated policies | `scripts/trail_analysis.py` | new | `trail_report.txt`, `trail_auroc.csv`, `trail_recall.csv`, `trail_cv.csv`, `trail_recall.png` |
+| TMLR | Colab notebook for the TRAIL scoring (CPU runtime) | `notebooks/trail_check_colab.ipynb` | new | `tmlr/trail/` on Drive, `trail_outputs.zip` |
+| TMLR | Colab notebook for the GPU and API runs (Llama judge, Qwen-14B worker, Haiku worker) | `notebooks/tmlr_extension_gpu_colab.ipynb` | new | run folders under `tmlr/` on Drive, `tmlr_outputs.zip` |
 
 Run order: `audit_runs.py` on the run folders (and on each built table, with `--table`) before any analysis; then `feasibility_check.py` (pilot) or `build_decisions_table.py` (any runs) builds `decisions_table.csv`;
 every later script reads that table, so the week 2–5 analyses run unchanged on environments A and B.

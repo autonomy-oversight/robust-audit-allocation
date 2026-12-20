@@ -1,0 +1,4 @@
+config,env,blind_spot_diff,blind_spot_lo,blind_spot_hi,blind_spot_replicates,budgets_starved,starvation_replicates
+qwen_judge_check,hotel,-0.23723356179859906,-0.3313082923305218,-0.13784090251034126,True,3,True
+qwen_judge_check,restaurant,-0.15900710646285865,-0.24590127123721228,-0.06580738360031309,True,3,True
+qwen_judge_check,errands,-0.28053705194836887,-0.42904644459043123,-0.1239463666037353,True,3,True

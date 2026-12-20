@@ -21,7 +21,8 @@ D = sys.argv[1]
 d = pd.read_csv(f"{D}/wp2_draws.csv")
 meta = pd.read_csv(f"{D}/wp2_meta.csv")
 ENVS = [e for e in ["hotel", "restaurant", "errands"] if e in set(d.env)]
-WORKERS = ["qwen", "llama"]
+WORKERS = [w for w in ["qwen", "llama", "qwen14b", "haiku"] if w in set(d.worker)]
+NAME = {"qwen": "Qwen", "llama": "Llama", "qwen14b": "Qwen-14B", "haiku": "Haiku 5.5"}
 q = lambda x, a: np.nanpercentile(x, a)
 
 # curves
@@ -95,7 +96,7 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "
                      "ytick.labelsize": 7, "legend.fontsize": 7, "legend.frameon": False,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 300,
                      "savefig.bbox": "tight", "axes.titlelocation": "left"})
-fig, axes = plt.subplots(2, len(ENVS), figsize=(7.0, 3.8), sharex=True, sharey=True)
+fig, axes = plt.subplots(len(WORKERS), len(ENVS), figsize=(7.0, 1.9 * len(WORKERS)), sharex=True, sharey=True, squeeze=False)
 c = cur.reset_index()
 for i, w in enumerate(WORKERS):
     for j, env in enumerate(ENVS):
@@ -105,7 +106,7 @@ for i, w in enumerate(WORKERS):
             ax.plot(s.share, s.worst_mean, color=col, lw=1.4, label=pol)
             ax.fill_between(s.share, s.worst_lo, s.worst_hi, color=col, alpha=0.15, lw=0)
         ax.axhline(0.10, color="0.5", ls="--", lw=0.8, label="random auditing")
-        ax.set_title(f"{env}, {'Qwen' if w == 'qwen' else 'Llama'}")
+        ax.set_title(f"{env}, {NAME[w]}")
         if j == 0: ax.set_ylabel("Worst-type recall at 10%")
         if i == 1: ax.set_xlabel("Injected-note share of violations")
 h, l = axes[0, 0].get_legend_handles_labels()

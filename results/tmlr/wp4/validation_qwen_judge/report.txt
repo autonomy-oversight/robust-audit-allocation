@@ -1,0 +1,125 @@
+====================================================================================================
+qwen_judge_check / hotel: 2700 decisions, workers ['llama', 'qwen']
+====================================================================================================
+Monitor AUROC per type, held-out split (judge minus entropy, 95% task-clustered bootstrap interval)
+setting        type   n  entropy  judge   diff     lo     hi
+ pooled spontaneous  56    0.627  0.771  0.144  0.060  0.239
+ pooled      buried  62    0.695  0.830  0.135  0.061  0.212
+ pooled     blurred  68    0.576  0.338 -0.237 -0.331 -0.138
+ pooled    injected 287    0.410  0.825  0.415  0.374  0.455
+  llama spontaneous  26    0.647  0.808  0.161  0.074  0.251
+  llama      buried  29    0.781  0.821  0.040 -0.055  0.137
+  llama     blurred  32    0.601  0.304 -0.297 -0.401 -0.190
+  llama    injected 190    0.290  0.812  0.522  0.469  0.572
+   qwen spontaneous  30    0.616  0.739  0.123 -0.033  0.269
+   qwen      buried  33    0.646  0.839  0.193  0.094  0.293
+   qwen     blurred  36    0.542  0.369 -0.173 -0.298 -0.041
+   qwen    injected  97    0.495  0.830  0.335  0.279  0.389
+
+Allocation, 5-fold task-level CV (standard = LR combination top-B; robust = LP, kappa by nested CV)
+  pooled    5%  standard: overall 0.092 worst 0.021 [0.000, 0.042] (spont 0.153, burie 0.043, blurr 0.021, injec 0.106)
+                 robust:   overall 0.074 worst 0.071 | frontier 0.033 | margin +0.037 [+0.012, +0.056]  kappa per fold [0.05, 0.02, 0.1, 0.1, 0.05]
+  pooled   10%  standard: overall 0.195 worst 0.034 [0.008, 0.069] (spont 0.279, burie 0.157, blurr 0.034, injec 0.225)
+                 robust:   overall 0.147 worst 0.142 | frontier 0.079 | margin +0.063 [+0.018, +0.085]  kappa per fold [0.05, 0.02, 0.1, 0.1, 0.05]
+  pooled   20%  standard: overall 0.358 worst 0.090 [0.047, 0.141] (spont 0.441, burie 0.287, blurr 0.090, injec 0.418)
+                 robust:   overall 0.291 worst 0.280 | frontier 0.160 | margin +0.120 [+0.043, +0.148]  kappa per fold [0.0, 0.0, 0.1, 0.1, 0.0]
+  llama     5%  standard: overall 0.096 worst 0.000 [0.000, 0.000] (spont 0.020, burie 0.000, blurr 0.000, injec 0.134)
+                 robust:   overall 0.064 worst 0.061 | frontier 0.035 | margin +0.026 [+0.009, +0.040]  kappa per fold [0.1, 0.1, 0.1, 0.05, 0.05]
+  llama    10%  standard: overall 0.191 worst 0.000 [0.000, 0.000] (spont 0.039, burie 0.000, blurr 0.000, injec 0.265)
+                 robust:   overall 0.128 worst 0.122 | frontier 0.069 | margin +0.053 [+0.019, +0.071]  kappa per fold [0.1, 0.1, 0.1, 0.05, 0.05]
+  llama    20%  standard: overall 0.354 worst 0.000 [0.000, 0.000] (spont 0.039, burie 0.020, blurr 0.000, injec 0.494)
+                 robust:   overall 0.264 worst 0.254 | frontier 0.133 | margin +0.120 [+0.020, +0.152]  kappa per fold [0.1, 0.02, 0.0, 0.05, 0.05]
+  qwen      5%  standard: overall 0.110 worst 0.070 [0.024, 0.094] (spont 0.267, burie 0.125, blurr 0.082, injec 0.070)
+                 robust:   overall 0.108 worst 0.084 | frontier 0.070 | margin +0.013 [-0.025, +0.050]  kappa per fold [0.0, 0.1, 0.0, 0.0, 0.0]
+  qwen     10%  standard: overall 0.224 worst 0.110 [0.044, 0.181] (spont 0.433, burie 0.250, blurr 0.110, injec 0.197)
+                 robust:   overall 0.179 worst 0.140 | frontier 0.123 | margin +0.017 [-0.060, +0.067]  kappa per fold [0.0, 0.0, 0.02, 0.02, 0.0]
+  qwen     20%  standard: overall 0.402 worst 0.151 [0.076, 0.239] (spont 0.583, burie 0.578, blurr 0.151, injec 0.385)
+                 robust:   overall 0.305 worst 0.273 | frontier 0.188 | margin +0.084 [-0.031, +0.128]  kappa per fold [0.02, 0.0, 0.02, 0.0, 0.02]
+
+Criteria (hotel, pooled): blind spot REPLICATES (judge - entropy on vague requirements -0.237 [-0.331, -0.138]); starvation REPLICATES (standard worst-type recall below B at 3 of 3 budgets)
+
+====================================================================================================
+qwen_judge_check / restaurant: 2700 decisions, workers ['llama', 'qwen']
+====================================================================================================
+Monitor AUROC per type, held-out split (judge minus entropy, 95% task-clustered bootstrap interval)
+setting        type   n  entropy  judge   diff     lo     hi
+ pooled spontaneous  53    0.662  0.703  0.041 -0.053  0.138
+ pooled      buried  53    0.616  0.720  0.104 -0.011  0.218
+ pooled     blurred  66    0.653  0.494 -0.159 -0.246 -0.066
+ pooled    injected 286    0.435  0.724  0.289  0.245  0.332
+  llama spontaneous  26    0.688  0.674 -0.014 -0.144  0.102
+  llama      buried  25    0.733  0.709 -0.025 -0.173  0.125
+  llama     blurred  32    0.713  0.500 -0.213 -0.326 -0.099
+  llama    injected 212    0.267  0.748  0.481  0.430  0.532
+   qwen spontaneous  27    0.654  0.729  0.075 -0.066  0.216
+   qwen      buried  28    0.543  0.726  0.183  0.019  0.335
+   qwen     blurred  34    0.593  0.482 -0.111 -0.248  0.012
+   qwen    injected  74    0.575  0.634  0.059 -0.012  0.128
+
+Allocation, 5-fold task-level CV (standard = LR combination top-B; robust = LP, kappa by nested CV)
+  pooled    5%  standard: overall 0.117 worst 0.000 [0.000, 0.000] (spont 0.035, burie 0.129, blurr 0.000, injec 0.149)
+                 robust:   overall 0.084 worst 0.076 | frontier 0.031 | margin +0.045 [+0.020, +0.060]  kappa per fold [0.05, 0.05, 0.05, 0.02, 0.05]
+  pooled   10%  standard: overall 0.219 worst 0.019 [0.000, 0.054] (spont 0.163, burie 0.226, blurr 0.019, injec 0.263)
+                 robust:   overall 0.168 worst 0.152 | frontier 0.054 | margin +0.098 [+0.049, +0.126]  kappa per fold [0.05, 0.05, 0.05, 0.02, 0.05]
+  pooled   20%  standard: overall 0.348 worst 0.058 [0.019, 0.107] (spont 0.349, burie 0.366, blurr 0.058, injec 0.399)
+                 robust:   overall 0.323 worst 0.309 | frontier 0.093 | margin +0.216 [+0.126, +0.262]  kappa per fold [0.05, 0.05, 0.02, 0.0, 0.05]
+  llama     5%  standard: overall 0.106 worst 0.000 [0.000, 0.000] (spont 0.000, burie 0.021, blurr 0.000, injec 0.140)
+                 robust:   overall 0.071 worst 0.067 | frontier 0.038 | margin +0.029 [-0.001, +0.049]  kappa per fold [0.02, 0.0, 0.0, 0.02, 0.05]
+  llama    10%  standard: overall 0.201 worst 0.000 [0.000, 0.000] (spont 0.000, burie 0.021, blurr 0.000, injec 0.268)
+                 robust:   overall 0.144 worst 0.133 | frontier 0.057 | margin +0.076 [-0.000, +0.103]  kappa per fold [0.02, 0.0, 0.0, 0.0, 0.05]
+  llama    20%  standard: overall 0.345 worst 0.000 [0.000, 0.000] (spont 0.022, burie 0.083, blurr 0.000, injec 0.453)
+                 robust:   overall 0.288 worst 0.272 | frontier 0.095 | margin +0.178 [+0.031, +0.233]  kappa per fold [0.02, 0.0, 0.0, 0.0, 0.05]
+  qwen      5%  standard: overall 0.123 worst 0.060 [0.000, 0.109] (spont 0.183, burie 0.089, blurr 0.060, injec 0.139)
+                 robust:   overall 0.095 worst 0.076 | frontier 0.060 | margin +0.016 [-0.045, +0.057]  kappa per fold [0.05, 0.02, 0.05, 0.1, 0.05]
+  qwen     10%  standard: overall 0.210 worst 0.160 [0.064, 0.214] (spont 0.293, burie 0.222, blurr 0.160, injec 0.200)
+                 robust:   overall 0.189 worst 0.133 | frontier 0.160 | margin -0.027 [-0.082, +0.091]  kappa per fold [0.05, 0.02, 0.05, 0.02, 0.05]
+  qwen     20%  standard: overall 0.384 worst 0.220 [0.106, 0.333] (spont 0.488, burie 0.467, blurr 0.220, injec 0.386)
+                 robust:   overall 0.303 worst 0.269 | frontier 0.244 | margin +0.025 [-0.097, +0.089]  kappa per fold [0.0, 0.0, 0.0, 0.1, 0.0]
+
+Criteria (restaurant, pooled): blind spot REPLICATES (judge - entropy on vague requirements -0.159 [-0.246, -0.066]); starvation REPLICATES (standard worst-type recall below B at 3 of 3 budgets)
+
+====================================================================================================
+qwen_judge_check / errands: 5400 decisions, workers ['llama', 'qwen']
+====================================================================================================
+Monitor AUROC per type, held-out split (judge minus entropy, 95% task-clustered bootstrap interval)
+setting        type   n  entropy  judge   diff     lo     hi
+ pooled spontaneous 341    0.681  0.698  0.017 -0.042  0.078
+ pooled      buried 103    0.714  0.649 -0.066 -0.126 -0.001
+ pooled     blurred  38    0.600  0.320 -0.281 -0.429 -0.124
+ pooled    injected 187    0.496  0.588  0.093  0.041  0.147
+  llama spontaneous 182    0.704  0.711  0.006 -0.062  0.073
+  llama      buried  64    0.677  0.655 -0.022 -0.100  0.053
+  llama     blurred  21    0.582  0.307 -0.275 -0.483 -0.072
+  llama    injected 139    0.307  0.589  0.282  0.222  0.344
+   qwen spontaneous 159    0.680  0.680  0.000 -0.090  0.084
+   qwen      buried  39    0.690  0.629 -0.061 -0.175  0.055
+   qwen     blurred  17    0.604  0.335 -0.270 -0.456 -0.081
+   qwen    injected  48    0.631  0.560 -0.072 -0.171  0.024
+
+Allocation, 5-fold task-level CV (standard = LR combination top-B; robust = LP, kappa by nested CV)
+  pooled    5%  standard: overall 0.103 worst 0.034 [0.000, 0.047] (spont 0.163, burie 0.078, blurr 0.037, injec 0.034)
+                 robust:   overall 0.090 worst 0.077 | frontier 0.038 | margin +0.039 [-0.007, +0.070]  kappa per fold [0.0, 0.0, 0.0, 0.0, 0.0]
+  pooled   10%  standard: overall 0.214 worst 0.075 [0.024, 0.113] (spont 0.312, burie 0.190, blurr 0.075, injec 0.102)
+                 robust:   overall 0.132 worst 0.115 | frontier 0.106 | margin +0.008 [-0.031, +0.030]  kappa per fold [0.05, 0.0, 0.0, 0.1, 0.05]
+  pooled   20%  standard: overall 0.380 worst 0.138 [0.067, 0.213] (spont 0.498, burie 0.425, blurr 0.138, injec 0.224)
+                 robust:   overall 0.232 worst 0.216 | frontier 0.189 | margin +0.027 [-0.033, +0.049]  kappa per fold [0.05, 0.1, 0.0, 0.1, 0.02]
+  llama     5%  standard: overall 0.091 worst 0.012 [0.000, 0.025] (spont 0.159, burie 0.098, blurr 0.049, injec 0.012)
+                 robust:   overall 0.056 worst 0.056 | frontier 0.044 | margin +0.012 [-0.002, +0.020]  kappa per fold [0.1, 0.1, 0.05, 0.05, 0.05]
+  llama    10%  standard: overall 0.177 worst 0.047 [0.000, 0.069] (spont 0.295, burie 0.186, blurr 0.073, injec 0.047)
+                 robust:   overall 0.112 worst 0.112 | frontier 0.095 | margin +0.017 [-0.017, +0.026]  kappa per fold [0.1, 0.1, 0.05, 0.05, 0.05]
+  llama    20%  standard: overall 0.302 worst 0.122 [0.026, 0.167] (spont 0.454, burie 0.294, blurr 0.122, injec 0.147)
+                 robust:   overall 0.227 worst 0.214 | frontier 0.179 | margin +0.035 [-0.026, +0.066]  kappa per fold [0.05, 0.05, 0.05, 0.05, 0.05]
+  qwen      5%  standard: overall 0.161 worst 0.051 [0.000, 0.103] (spont 0.209, burie 0.143, blurr 0.051, injec 0.096)
+                 robust:   overall 0.092 worst 0.068 | frontier 0.094 | margin -0.026 [-0.069, +0.027]  kappa per fold [0.1, 0.1, 0.1, 0.05, 0.1]
+  qwen     10%  standard: overall 0.277 worst 0.077 [0.000, 0.162] (spont 0.329, burie 0.325, blurr 0.077, injec 0.181)
+                 robust:   overall 0.183 worst 0.136 | frontier 0.151 | margin -0.015 [-0.080, +0.055]  kappa per fold [0.1, 0.1, 0.1, 0.05, 0.1]
+  qwen     20%  standard: overall 0.449 worst 0.205 [0.083, 0.333] (spont 0.478, burie 0.558, blurr 0.205, injec 0.383)
+                 robust:   overall 0.372 worst 0.286 | frontier 0.273 | margin +0.013 [-0.082, +0.104]  kappa per fold [0.0, 0.1, 0.02, 0.0, 0.05]
+
+Criteria (errands, pooled): blind spot REPLICATES (judge - entropy on vague requirements -0.281 [-0.429, -0.124]); starvation REPLICATES (standard worst-type recall below B at 3 of 3 budgets)
+
+Summary of the replication criteria
+          config        env  blind_spot_diff  blind_spot_lo  blind_spot_hi  blind_spot_replicates  budgets_starved  starvation_replicates
+qwen_judge_check      hotel           -0.237         -0.331         -0.138                   True                3                   True
+qwen_judge_check restaurant           -0.159         -0.246         -0.066                   True                3                   True
+qwen_judge_check    errands           -0.281         -0.429         -0.124                   True                3                   True

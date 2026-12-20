@@ -30,7 +30,7 @@ CAL = [0.2, 0.35, 0.5, 0.65, 0.8]
 DEP = [round(0.1 * i, 1) for i in range(1, 10)]
 BUDGETS = [0.05, 0.10, 0.20]
 ENV_ID = {"hotel": 0, "restaurant": 1, "errands": 2}
-WORKER_ID = {"qwen": 0, "llama": 1}
+WORKER_ID = {"qwen": 0, "llama": 1, "qwen14b": 2, "haiku": 3}   # new ids leave existing streams unchanged
 
 
 def lp_fit(tr, frac, rho):
@@ -111,10 +111,11 @@ def main():
     ap.add_argument("--draws", type=int, default=50)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--seed", type=int, default=20261216)
+    ap.add_argument("--workers", nargs="+", default=["qwen", "llama"], help="worker names in the tables (WP4: qwen14b, haiku)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     tasks = [(env, path, w, args.draws, args.seed, args.out) for env, path in (s.split("=", 1) for s in args.tables)
-             for w in ["qwen", "llama"]]
+             for w in args.workers]
     with Pool(args.jobs) as pool:
         res = pool.map(job, tasks, chunksize=1)
     pd.DataFrame([r for rows in res for r in rows]).to_csv(f"{args.out}/wp3_draws.csv", index=False)

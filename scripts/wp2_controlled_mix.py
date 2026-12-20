@@ -24,7 +24,7 @@ SHARES = [round(0.1 * i, 1) for i in range(1, 10)]
 BUDGETS = [0.05, 0.10, 0.20]
 POLICIES = ["uniform", "standard", "tuned mixture", "robust LP"]
 ENV_ID = {"hotel": 0, "restaurant": 1, "errands": 2}
-WORKER_ID = {"qwen": 0, "llama": 1}
+WORKER_ID = {"qwen": 0, "llama": 1, "qwen14b": 2, "haiku": 3}   # new ids leave existing streams unchanged
 
 
 def job(a):
@@ -61,12 +61,13 @@ def main():
     ap.add_argument("--draws", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--seed", type=int, default=20261216)
+    ap.add_argument("--workers", nargs="+", default=["qwen", "llama"], help="worker names in the tables (WP4: qwen14b, haiku)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     tasks = []
     for spec in args.tables:
         env, path = spec.split("=", 1)
-        for w in ["qwen", "llama"]:
+        for w in args.workers:
             tasks.append((env, path, w, args.draws, args.seed))
     with Pool(args.jobs) as pool:
         res = pool.map(job, tasks, chunksize=1)

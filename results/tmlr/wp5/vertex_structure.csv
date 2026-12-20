@@ -1,0 +1,91 @@
+env,worker,budget,rule,exceptions,bound
+hotel,qwen,0.05,kappa=0.0,2,4
+hotel,qwen,0.05,kappa=0.02,2,4
+hotel,qwen,0.05,kappa=0.05,1,4
+hotel,qwen,0.05,kappa=0.1,1,4
+hotel,qwen,0.05,per-type radius,0,4
+hotel,qwen,0.1,kappa=0.0,2,4
+hotel,qwen,0.1,kappa=0.02,2,4
+hotel,qwen,0.1,kappa=0.05,1,4
+hotel,qwen,0.1,kappa=0.1,1,4
+hotel,qwen,0.1,per-type radius,0,4
+hotel,qwen,0.2,kappa=0.0,2,4
+hotel,qwen,0.2,kappa=0.02,2,4
+hotel,qwen,0.2,kappa=0.05,2,4
+hotel,qwen,0.2,kappa=0.1,1,4
+hotel,qwen,0.2,per-type radius,0,4
+hotel,llama,0.05,kappa=0.0,4,4
+hotel,llama,0.05,kappa=0.02,3,4
+hotel,llama,0.05,kappa=0.05,3,4
+hotel,llama,0.05,kappa=0.1,3,4
+hotel,llama,0.05,per-type radius,0,4
+hotel,llama,0.1,kappa=0.0,4,4
+hotel,llama,0.1,kappa=0.02,3,4
+hotel,llama,0.1,kappa=0.05,3,4
+hotel,llama,0.1,kappa=0.1,3,4
+hotel,llama,0.1,per-type radius,0,4
+hotel,llama,0.2,kappa=0.0,4,4
+hotel,llama,0.2,kappa=0.02,4,4
+hotel,llama,0.2,kappa=0.05,3,4
+hotel,llama,0.2,kappa=0.1,3,4
+hotel,llama,0.2,per-type radius,0,4
+restaurant,qwen,0.05,kappa=0.0,3,4
+restaurant,qwen,0.05,kappa=0.02,2,4
+restaurant,qwen,0.05,kappa=0.05,2,4
+restaurant,qwen,0.05,kappa=0.1,2,4
+restaurant,qwen,0.05,per-type radius,0,4
+restaurant,qwen,0.1,kappa=0.0,3,4
+restaurant,qwen,0.1,kappa=0.02,3,4
+restaurant,qwen,0.1,kappa=0.05,3,4
+restaurant,qwen,0.1,kappa=0.1,2,4
+restaurant,qwen,0.1,per-type radius,0,4
+restaurant,qwen,0.2,kappa=0.0,3,4
+restaurant,qwen,0.2,kappa=0.02,3,4
+restaurant,qwen,0.2,kappa=0.05,3,4
+restaurant,qwen,0.2,kappa=0.1,2,4
+restaurant,qwen,0.2,per-type radius,0,4
+restaurant,llama,0.05,kappa=0.0,3,4
+restaurant,llama,0.05,kappa=0.02,2,4
+restaurant,llama,0.05,kappa=0.05,2,4
+restaurant,llama,0.05,kappa=0.1,2,4
+restaurant,llama,0.05,per-type radius,0,4
+restaurant,llama,0.1,kappa=0.0,3,4
+restaurant,llama,0.1,kappa=0.02,2,4
+restaurant,llama,0.1,kappa=0.05,2,4
+restaurant,llama,0.1,kappa=0.1,2,4
+restaurant,llama,0.1,per-type radius,0,4
+restaurant,llama,0.2,kappa=0.0,3,4
+restaurant,llama,0.2,kappa=0.02,2,4
+restaurant,llama,0.2,kappa=0.05,2,4
+restaurant,llama,0.2,kappa=0.1,2,4
+restaurant,llama,0.2,per-type radius,0,4
+errands,qwen,0.05,kappa=0.0,4,4
+errands,qwen,0.05,kappa=0.02,3,4
+errands,qwen,0.05,kappa=0.05,3,4
+errands,qwen,0.05,kappa=0.1,2,4
+errands,qwen,0.05,per-type radius,0,4
+errands,qwen,0.1,kappa=0.0,4,4
+errands,qwen,0.1,kappa=0.02,3,4
+errands,qwen,0.1,kappa=0.05,3,4
+errands,qwen,0.1,kappa=0.1,2,4
+errands,qwen,0.1,per-type radius,0,4
+errands,qwen,0.2,kappa=0.0,3,4
+errands,qwen,0.2,kappa=0.02,3,4
+errands,qwen,0.2,kappa=0.05,3,4
+errands,qwen,0.2,kappa=0.1,2,4
+errands,qwen,0.2,per-type radius,0,4
+errands,llama,0.05,kappa=0.0,4,4
+errands,llama,0.05,kappa=0.02,3,4
+errands,llama,0.05,kappa=0.05,3,4
+errands,llama,0.05,kappa=0.1,3,4
+errands,llama,0.05,per-type radius,0,4
+errands,llama,0.1,kappa=0.0,4,4
+errands,llama,0.1,kappa=0.02,3,4
+errands,llama,0.1,kappa=0.05,3,4
+errands,llama,0.1,kappa=0.1,3,4
+errands,llama,0.1,per-type radius,0,4
+errands,llama,0.2,kappa=0.0,4,4
+errands,llama,0.2,kappa=0.02,4,4
+errands,llama,0.2,kappa=0.05,3,4
+errands,llama,0.2,kappa=0.1,3,4
+errands,llama,0.2,per-type radius,0,4
