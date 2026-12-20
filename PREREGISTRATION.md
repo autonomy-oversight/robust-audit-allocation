@@ -244,3 +244,13 @@ inspected before this amendment; no monitor score existed.
 existing Qwen-judge tables on 2026-12-17, while the Llama judge was running and before any of its scores was examined
 (apart from three decisions the benchmark cell printed as a format check). They were committed on 2026-12-20, after the
 Llama-judge run had finished and before the WP4 analysis was run.
+
+**Deviation in WP4 (2026-12-20, after the frozen cross-family-judge analysis was run).** The Llama-3.1-8B judge answered
+the verdict with inverted polarity: its per-requirement checks are informative (whether it writes a check saying a
+requirement is not met predicts violations with AUROC 0.66 to 0.77), but it then answers "Yes" after checks that all
+say "meets", so P("Yes") is anti-correlated with violations (AUROC 0.12 to 0.32 across environments). The scoring code
+is symmetric in Yes and No and is unchanged. The frozen analysis is reported as run. Its replication criteria are met
+formally in hotel and restaurant, but the blind-spot criterion then reflects an inverted judge rather than a
+type-specific blind spot, so the paper does not count it as a replication. As a post-hoc analysis, labeled as such,
+the same pipeline is rerun with the score reversed (1 - P("Yes")) and nothing else changed. A rerun of the judge with
+an unambiguous verdict format would take about 35 T4 hours and is not planned.

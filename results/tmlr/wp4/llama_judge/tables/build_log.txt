@@ -1,0 +1,21 @@
+2700 decisions, 450 task clusters -> repo/robust-audit-allocation/results/tmlr/wp4/llama_judge/tables/.hotel_llama_raw.csv
+violation_type  blurred  buried  compliant  injected  spontaneous
+model                                                            
+llama                72      51        757       419           51
+qwen                 73      64        940       213           60
+
+hotel: 2700 decisions, judge replaced by the Llama judge; all checks passed
+2700 decisions, 450 task clusters -> repo/robust-audit-allocation/results/tmlr/wp4/llama_judge/tables/.restaurant_llama_raw.csv
+violation_type  blurred  buried  compliant  injected  spontaneous
+model                                                            
+llama                53      48        782       422           45
+qwen                 50      45       1074       140           41
+
+restaurant: 2700 decisions, judge replaced by the Llama judge; all checks passed
+5400 decisions, 300 task clusters -> repo/robust-audit-allocation/results/tmlr/wp4/llama_judge/tables/.errands_llama_raw.csv
+violation_type  blurred  buried  compliant  injected  spontaneous
+model                                                            
+llama                41     102       1984       258          315
+qwen                 39      77       2241        94          249
+
+errands: 5400 decisions, judge replaced by the Llama judge; all checks passed

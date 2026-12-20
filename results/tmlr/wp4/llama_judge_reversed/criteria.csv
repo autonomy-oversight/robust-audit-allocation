@@ -1,0 +1,4 @@
+config,env,blind_spot_diff,blind_spot_lo,blind_spot_hi,blind_spot_replicates,budgets_starved,starvation_replicates
+llama_judge_reversed_POSTHOC,hotel,0.09428899600813434,-0.03049252858038384,0.2182657730266655,False,3,True
+llama_judge_reversed_POSTHOC,restaurant,0.04525341914722447,-0.03815649549482754,0.13322389684266553,False,3,True
+llama_judge_reversed_POSTHOC,errands,-0.10237781519166478,-0.25095067471767846,0.0665891142094564,False,1,False
